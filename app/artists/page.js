@@ -456,7 +456,7 @@ export default function ArtistsPage() {
                   src={work.src}
                   alt={work.title}
                   fill
-                  className="object-cover img-zoom"
+                  className={`object-cover img-zoom ${work.sold ? "grayscale opacity-60" : ""}`}
                 />
                 <div className="absolute inset-0 category-overlay" />
 
@@ -479,7 +479,7 @@ export default function ArtistsPage() {
                     {work.medium} · {work.year}
                   </p>
                   {work.sold ? (
-                    <p style={{ fontSize: "0.72rem", color: "#C9A96E", fontWeight: 600, marginTop: "0.35rem", textTransform: "uppercase", letterSpacing: "0.12em" }}>Sold</p>
+                    <p style={{ fontSize: "0.72rem", color: "#777", fontWeight: 600, marginTop: "0.35rem", textTransform: "uppercase", letterSpacing: "0.12em" }}>Sold</p>
                   ) : formatArtworkPrice(work.price) && (
                     <p style={{ fontSize: "0.85rem", color: "#F5F0E8", fontWeight: 600, marginTop: "0.35rem" }}>
                       {formatArtworkPrice(work.price)}

@@ -34,9 +34,9 @@ export default function ArtCard(props) {
           fill 
           loading="lazy"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
-          className="object-cover img-zoom" 
+          className={`object-cover img-zoom transition-all duration-300 ${sold ? "grayscale opacity-60" : ""}`}
         />
-        {sold && <span className="absolute left-3 top-3 z-10 rounded-sm bg-[#1C1C1C]/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white">Sold</span>}
+        {sold && <span className="absolute left-3 top-3 z-10 rounded-sm bg-[#666]/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white">Sold</span>}
         
         {/* Interactive Hover Zoom Pill */}
         <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3">
@@ -78,7 +78,7 @@ export default function ArtCard(props) {
             )}
           </p>
           {sold ? (
-            <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#8B7355]">This artwork has been sold</p>
+            <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#777]">This artwork has been sold</p>
           ) : formattedPrice && (
             <p className="mt-1.5 text-sm font-semibold text-brand-dark">{formattedPrice}</p>
           )}

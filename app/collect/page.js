@@ -422,9 +422,9 @@ function CollectContent() {
                         fill
                         loading="lazy"
                         sizes="(max-width: 768px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className={`object-cover transition-all duration-500 ${work.sold ? "grayscale opacity-60" : "group-hover:scale-105"}`}
                       />
-                      {work.sold && <span className="absolute left-3 top-3 z-10 rounded-sm bg-[#1C1C1C]/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white">Sold</span>}
+                      {work.sold && <span className="absolute left-3 top-3 z-10 rounded-sm bg-[#666]/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white">Sold</span>}
 
                     {/* Heart — restrained, editorial */}
                     <button
@@ -502,7 +502,7 @@ function CollectContent() {
                         </p>
                       )}
                       {work.sold ? (
-                        <p className="text-xs text-[#8B7355] font-sans font-semibold mt-1 uppercase tracking-wider">This artwork has been sold</p>
+                        <p className="text-xs text-[#777] font-sans font-semibold mt-1 uppercase tracking-wider">This artwork has been sold</p>
                       ) : formattedPrice && (
                         <p className="text-sm text-brand-dark font-sans font-semibold mt-1">
                           {formattedPrice}

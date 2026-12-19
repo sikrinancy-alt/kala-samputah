@@ -147,7 +147,7 @@ export default function TopPicks() {
                     alt={pick.title}
                     fill
                     sizes="(max-width: 768px) 85vw, 420px"
-                    className="object-cover"
+                    className={`object-cover ${pick.sold ? "grayscale opacity-60" : ""}`}
                   />
                   <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(28,28,28,0.85) 0%, rgba(28,28,28,0.2) 50%, transparent 100%)" }} />
                   {isCenter && (
@@ -166,7 +166,7 @@ export default function TopPicks() {
                           {formattedPrice}
                         </p>
                       )}
-                      {pick.sold && <p style={{ fontSize: "0.72rem", color: "#F5F0E8", fontWeight: 600, marginBottom: "0.6rem", textTransform: "uppercase", letterSpacing: "0.12em" }}>Sold</p>}
+                      {pick.sold && <p style={{ fontSize: "0.72rem", color: "#D0D0D0", fontWeight: 600, marginBottom: "0.6rem", textTransform: "uppercase", letterSpacing: "0.12em" }}>Sold</p>}
                       <div className="flex items-center gap-2">
                         {!pick.sold && <button type="button" onClick={(e) => { e.stopPropagation(); openInquiry(pick); }}
                           className="px-2.5 py-1 bg-brand-accent hover:bg-white text-brand-dark text-[0.62rem] tracking-wider uppercase font-sans font-semibold rounded transition-colors">
