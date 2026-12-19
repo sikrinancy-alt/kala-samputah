@@ -44,6 +44,7 @@ export default function ArtistsPage() {
           title:  a.title,
           medium: a.medium || "Mixed Media on Canvas",
           price:  a.price,
+          sold:   a.sold,
           year:   a.year   || new Date().getFullYear(),
         }));
         setFeaturedWorks(formatted);
@@ -477,7 +478,9 @@ export default function ArtistsPage() {
                   }}>
                     {work.medium} · {work.year}
                   </p>
-                  {formatArtworkPrice(work.price) && (
+                  {work.sold ? (
+                    <p style={{ fontSize: "0.72rem", color: "#C9A96E", fontWeight: 600, marginTop: "0.35rem", textTransform: "uppercase", letterSpacing: "0.12em" }}>Sold</p>
+                  ) : formatArtworkPrice(work.price) && (
                     <p style={{ fontSize: "0.85rem", color: "#F5F0E8", fontWeight: 600, marginTop: "0.35rem" }}>
                       {formatArtworkPrice(work.price)}
                     </p>

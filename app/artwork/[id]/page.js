@@ -60,6 +60,7 @@ export default function ArtworkDetailPage() {
               medium: dbArt.medium || "Mixed Media on Canvas",
               size: dbArt.dimensions || dbArt.size || "Original Size",
               price: dbArt.price,
+              sold: dbArt.sold,
               year: dbArt.year || new Date().getFullYear(),
               color: dbArt.color || "Amber",
               category: dbArt.category?.name || dbArt.category || "Paintings",
@@ -91,6 +92,7 @@ export default function ArtworkDetailPage() {
           medium: a.medium || "Mixed Media on Canvas",
           size: a.dimensions || a.size || "",
           price: a.price,
+          sold: a.sold,
           year: a.year || new Date().getFullYear(),
           color: a.color || "Neutral",
           category: a.category?.name || a.category || "Paintings",
@@ -235,9 +237,11 @@ export default function ArtworkDetailPage() {
                   Availability by Inquiry
                 </span>
                 <h3 className="font-display text-xl text-brand-dark">
-                  Acquire This Original Piece
+                  {currentWork.sold ? "This Artwork Has Been Sold" : "Acquire This Original Piece"}
                 </h3>
-                {formattedPrice && (
+                {currentWork.sold ? (
+                  <p className="mt-3 font-display text-xl text-[#8B7355]">Sold</p>
+                ) : formattedPrice && (
                   <div className="mt-3">
                     <span className="text-[0.62rem] uppercase tracking-widest text-brand-muted font-sans">
                       Listed Price
@@ -246,30 +250,32 @@ export default function ArtworkDetailPage() {
                   </div>
                 )}
                 <p className="text-xs text-brand-muted font-sans leading-relaxed mt-1">
-                  {formattedPrice
+                  {currentWork.sold
+                    ? "This piece has already found its collector. Explore its details and related works below."
+                    : formattedPrice
                     ? "Inquire below about availability, framing options, and secure crated delivery."
                     : "All works are sold without retail checkout carts or middleman markups. Inquire below for pricing, framing options, and secure crated delivery."}
                 </p>
               </div>
 
               <div className="space-y-3 pt-2">
-                <Link
+                {!currentWork.sold && <Link
                   href={`/view-on-wall?id=${currentWork._id || currentWork.id}`}
                   className="w-full py-3.5 px-6 bg-gradient-to-r from-[#1E1B18] to-[#2B2622] hover:from-[#C9A96E] hover:to-[#B38F52] text-[#F5EFE6] hover:text-[#181410] border border-[#C9A96E]/40 rounded-lg text-xs tracking-widest uppercase font-sans font-semibold transition-all shadow-md flex items-center justify-center gap-2.5 group"
                 >
                   <FaHome className="text-sm text-[#C9A96E] group-hover:text-[#181410] transition-colors" />
                   <span>Preview on Wall (Full-Screen Studio)</span>
-                </Link>
+                </Link>}
 
-                <button
+                {!currentWork.sold && <button
                   onClick={() => openInquiry(currentWork)}
                   className="w-full py-3.5 px-6 bg-brand-dark hover:bg-brand-warm text-brand-cream rounded-lg text-xs tracking-widest uppercase font-sans font-medium transition-all shadow hover:shadow-md flex items-center justify-center gap-2"
                 >
                   <span>{formattedPrice ? "Ask About This Artwork" : "Inquire for Quote"}</span>
                   <FaArrowRight className="text-[10px] text-brand-accent" />
-                </button>
+                </button>}
 
-                <a
+                {!currentWork.sold && <a
                   href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
                     `Hello Nancy, I am inquiring for quote on the painting: "${currentWork.title}" (Provenance: ${archiveCode})`
                   )}`}
@@ -279,7 +285,7 @@ export default function ArtworkDetailPage() {
                 >
                   <FaWhatsapp className="text-base" />
                   <span>Inquire on WhatsApp</span>
-                </a>
+                </a>}
               </div>
             </div>
 

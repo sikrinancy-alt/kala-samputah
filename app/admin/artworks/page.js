@@ -8,7 +8,7 @@ import { useToast } from "../../../components/ToastProvider";
 
 const EMPTY = {
   title: "", artist: "Nancy Sikri", medium: "", category: "Paintings",
-  year: new Date().getFullYear(), size: "", price: "", color: "", desc: "", src: "", featured: false,
+  year: new Date().getFullYear(), size: "", price: "", color: "", desc: "", src: "", featured: false, sold: false,
   images: [],
 };
 
@@ -73,6 +73,7 @@ function ArtworkModal({ initial, onSave, onClose }) {
     images: [],
     ...(initial || EMPTY),
     price: initial?.price ?? "",
+    sold: Boolean(initial?.sold),
   }));
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -336,6 +337,10 @@ function ArtworkModal({ initial, onSave, onClose }) {
             />
             <span style={{ fontSize: "0.75rem", color: "rgba(245,240,232,0.5)", letterSpacing: "0.08em" }}>Featured artwork</span>
           </label>
+          <label style={{ display: "flex", alignItems: "center", gap: "0.6rem", cursor: "pointer" }}>
+            <input type="checkbox" checked={Boolean(form.sold)} onChange={e => setForm(f => ({ ...f, sold: e.target.checked }))} style={{ accentColor: "#C9A96E", width: "14px", height: "14px" }} />
+            <span style={{ fontSize: "0.75rem", color: "rgba(245,240,232,0.5)", letterSpacing: "0.08em" }}>Mark as sold</span>
+          </label>
         </div>
 
         <div style={{ display: "flex", gap: "0.75rem", marginTop: "1.5rem", justifyContent: "flex-end" }}>
@@ -363,6 +368,8 @@ export default function AdminArtworks() {
   const [filter,   setFilter]   = useState("All");
   const [search,   setSearch]   = useState("");
   const [deleting, setDeleting] = useState(null);
+  const [selected, setSelected] = useState([]);
+  const [updatingSold, setUpdatingSold] = useState(false);
   const { toast } = useToast();
 
   const load = useCallback(async () => {
@@ -401,6 +408,23 @@ export default function AdminArtworks() {
   const visible = artworks
     .filter(a => filter === "All" || a.category === filter)
     .filter(a => !search || a.title.toLowerCase().includes(search.toLowerCase()));
+
+  const toggleSelected = (id) => setSelected(current => current.includes(id) ? current.filter(item => item !== id) : [...current, id]);
+  const updateSold = async (ids, sold) => {
+    setUpdatingSold(true);
+    try {
+      const res = ids.length === 1
+        ? await fetch(`/api/artworks/${ids[0]}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sold }) })
+        : await fetch("/api/artworks/batch", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids, sold }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not update sold status.");
+      setArtworks(current => current.map(a => ids.includes(a._id) ? { ...a, sold } : a));
+      setSelected(current => current.filter(id => !ids.includes(id)));
+      toast.success(sold ? "Marked as sold" : "Marked as available", `${ids.length} artwork${ids.length === 1 ? "" : "s"} updated.`);
+    } catch (error) {
+      toast.error("Sold status was not updated", error.message || "Please try again.");
+    } finally { setUpdatingSold(false); }
+  };
 
   return (
     <AdminShell>
@@ -448,16 +472,25 @@ export default function AdminArtworks() {
           />
         </div>
 
+        {selected.length > 0 && (
+          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap", marginBottom: "1rem", padding: "0.75rem", border: "1px solid rgba(201,169,110,0.25)", borderRadius: "8px", background: "rgba(201,169,110,0.06)" }}>
+            <span style={{ color: "#C9A96E", fontSize: "0.72rem", marginRight: "0.4rem" }}>{selected.length} selected</span>
+            <button disabled={updatingSold} onClick={() => updateSold(selected, true)} style={{ background: "#C9A96E", border: 0, borderRadius: 5, padding: "0.45rem 0.75rem", cursor: "pointer", fontSize: "0.65rem" }}>Mark sold</button>
+            <button disabled={updatingSold} onClick={() => updateSold(selected, false)} style={{ background: "rgba(255,255,255,0.08)", color: "#F5F0E8", border: 0, borderRadius: 5, padding: "0.45rem 0.75rem", cursor: "pointer", fontSize: "0.65rem" }}>Mark available</button>
+            <button onClick={() => setSelected([])} style={{ background: "transparent", color: "rgba(245,240,232,0.5)", border: 0, cursor: "pointer", fontSize: "0.65rem" }}>Clear selection</button>
+          </div>
+        )}
+
         {/* Count */}
         <p style={{ fontSize: "0.62rem", color: "rgba(245,240,232,0.25)", letterSpacing: "0.1em", marginBottom: "1.2rem" }}>
           {loading ? "Loading…" : `${visible.length} artwork${visible.length !== 1 ? "s" : ""}`}
         </p>
 
         {/* Table */}
-        <div style={{ border: "1px solid rgba(255,255,255,0.06)", borderRadius: "10px", overflow: "hidden" }}>
+        <div style={{ border: "1px solid rgba(255,255,255,0.06)", borderRadius: "10px", overflowX: "auto" }}>
           {/* Head */}
-          <div style={{ display: "grid", gridTemplateColumns: "56px 1fr 120px 80px 70px 90px", gap: "0", background: "rgba(255,255,255,0.03)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-            {["", "Title", "Category", "Year", "Featured", ""].map((h, i) => (
+          <div style={{ display: "grid", minWidth: "760px", gridTemplateColumns: "34px 56px minmax(140px,1fr) 100px 60px 70px 100px 130px", gap: "0", background: "rgba(255,255,255,0.03)", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+            {["", "", "Title", "Category", "Year", "Featured", "Status", ""].map((h, i) => (
               <div key={i} style={{ padding: "0.65rem 0.8rem", fontSize: "0.58rem", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(245,240,232,0.3)" }}>{h}</div>
             ))}
           </div>
@@ -471,11 +504,12 @@ export default function AdminArtworks() {
               <div
                 key={a._id}
                 style={{
-                  display: "grid", gridTemplateColumns: "56px 1fr 120px 80px 70px 90px",
+                  display: "grid", minWidth: "760px", gridTemplateColumns: "34px 56px minmax(140px,1fr) 100px 60px 70px 100px 130px",
                   borderBottom: i < visible.length - 1 ? "1px solid rgba(255,255,255,0.04)" : "none",
                   alignItems: "center",
                 }}
               >
+                <div style={{ padding: "0.5rem", textAlign: "center" }}><input aria-label={`Select ${a.title}`} type="checkbox" checked={selected.includes(a._id)} onChange={() => toggleSelected(a._id)} style={{ accentColor: "#C9A96E" }} /></div>
                 {/* Thumb */}
                 <div style={{ padding: "0.5rem 0.6rem" }}>
                   <div style={{ position: "relative", width: "36px", height: "36px", borderRadius: "4px", overflow: "hidden", background: "#1A1A1A" }}>
@@ -500,6 +534,9 @@ export default function AdminArtworks() {
                   <span style={{ fontSize: "0.6rem", background: a.featured ? "rgba(201,169,110,0.15)" : "rgba(255,255,255,0.04)", color: a.featured ? "#C9A96E" : "rgba(245,240,232,0.25)", borderRadius: "4px", padding: "0.15rem 0.5rem", letterSpacing: "0.08em" }}>
                     {a.featured ? "Yes" : "No"}
                   </span>
+                </div>
+                <div style={{ padding: "0.5rem 0.4rem" }}>
+                  <button type="button" disabled={updatingSold} onClick={() => updateSold([a._id], !a.sold)} style={{ fontSize: "0.58rem", background: a.sold ? "rgba(229,115,115,0.12)" : "rgba(255,255,255,0.05)", color: a.sold ? "#e57373" : "rgba(245,240,232,0.5)", border: `1px solid ${a.sold ? "rgba(229,115,115,0.25)" : "rgba(255,255,255,0.08)"}`, borderRadius: "4px", padding: "0.25rem 0.45rem", cursor: "pointer" }}>{a.sold ? "Sold · Set available" : "Available · Mark sold"}</button>
                 </div>
                 {/* Actions */}
                 <div style={{ padding: "0.5rem 0.6rem", display: "flex", gap: "0.4rem" }}>

@@ -7,7 +7,7 @@ import { formatArtworkPrice } from "../lib/formatArtworkPrice";
 import { optimizeImageUrl } from "../lib/artworkViews";
 
 export default function ArtCard(props) {
-  const { src, artist, title, medium, size, year, price } = props;
+  const { src, artist, title, medium, size, year, price, sold } = props;
   const { openArtwork, openInquiry } = useArtModal();
   const formattedPrice = formatArtworkPrice(price);
   const imageSrc = optimizeImageUrl(src);
@@ -36,6 +36,7 @@ export default function ArtCard(props) {
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
           className="object-cover img-zoom" 
         />
+        {sold && <span className="absolute left-3 top-3 z-10 rounded-sm bg-[#1C1C1C]/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white">Sold</span>}
         
         {/* Interactive Hover Zoom Pill */}
         <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3">
@@ -76,13 +77,15 @@ export default function ArtCard(props) {
               </>
             )}
           </p>
-          {formattedPrice && (
+          {sold ? (
+            <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#8B7355]">This artwork has been sold</p>
+          ) : formattedPrice && (
             <p className="mt-1.5 text-sm font-semibold text-brand-dark">{formattedPrice}</p>
           )}
         </div>
 
         {/* Action Button */}
-        <div>
+        {!sold && <div>
           <button
             type="button"
             onClick={handleInquireClick}
@@ -91,7 +94,7 @@ export default function ArtCard(props) {
           >
             {formattedPrice ? "Ask About This Artwork →" : "Inquire for Quote →"}
           </button>
-        </div>
+        </div>}
       </div>
     </div>
   );

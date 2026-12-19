@@ -45,6 +45,7 @@ export default function TopPicks() {
           medium:   a.medium   || "Mixed Media on Canvas",
           size:     a.dimensions || a.size || "",
           price:    a.price,
+          sold:     a.sold,
           year:     a.year     || new Date().getFullYear(),
           color:    a.color    || "Amber",
           src:      primarySrc(a),
@@ -160,16 +161,17 @@ export default function TopPicks() {
                     <div className="absolute bottom-4 left-4 right-4 text-left">
                       <p style={{ fontWeight: 600, fontSize: "1.05rem", color: "#FFFFFF", lineHeight: 1.2, marginBottom: "0.2rem" }}>{pick.title}</p>
                       <p style={{ fontSize: "0.78rem", color: "rgba(255,255,255,0.75)", fontStyle: "italic", marginBottom: "0.6rem" }}>{pick.subtitle}</p>
-                      {formattedPrice && (
+                      {!pick.sold && formattedPrice && (
                         <p style={{ fontSize: "0.85rem", color: "#F5F0E8", fontWeight: 600, marginBottom: "0.6rem" }}>
                           {formattedPrice}
                         </p>
                       )}
+                      {pick.sold && <p style={{ fontSize: "0.72rem", color: "#F5F0E8", fontWeight: 600, marginBottom: "0.6rem", textTransform: "uppercase", letterSpacing: "0.12em" }}>Sold</p>}
                       <div className="flex items-center gap-2">
-                        <button type="button" onClick={(e) => { e.stopPropagation(); openInquiry(pick); }}
+                        {!pick.sold && <button type="button" onClick={(e) => { e.stopPropagation(); openInquiry(pick); }}
                           className="px-2.5 py-1 bg-brand-accent hover:bg-white text-brand-dark text-[0.62rem] tracking-wider uppercase font-sans font-semibold rounded transition-colors">
                           Inquire
-                        </button>
+                        </button>}
                         <button type="button" onClick={(e) => { e.stopPropagation(); openArtwork(pick); }}
                           className="px-2.5 py-1 bg-white/20 hover:bg-white/40 text-white text-[0.62rem] tracking-wider uppercase font-sans rounded transition-colors backdrop-blur-sm">
                           Macro View

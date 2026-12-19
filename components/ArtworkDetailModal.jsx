@@ -148,7 +148,9 @@ export default function ArtworkDetailModal({ isOpen, onClose, artwork, onInquire
                 <span className="text-[0.65rem] uppercase tracking-widest text-brand-accent font-sans font-semibold block mb-1">
                   Private Acquisition
                 </span>
-                {formattedPrice ? (
+                {artwork.sold ? (
+                  <p className="font-display text-xl text-[#8B7355] mb-1">This artwork has been sold</p>
+                ) : formattedPrice ? (
                   <>
                     <span className="text-[0.62rem] uppercase tracking-widest text-brand-muted font-sans block">
                       Listed Price
@@ -161,7 +163,9 @@ export default function ArtworkDetailModal({ isOpen, onClose, artwork, onInquire
                   </p>
                 )}
                 <p className="text-xs text-brand-muted font-sans leading-relaxed mb-6">
-                  {formattedPrice
+                  {artwork.sold
+                    ? "This piece has already found its collector. Explore its details and studio views below."
+                    : formattedPrice
                     ? "Inquire about availability, tailored framing options, and shipping logistics."
                     : "We place original works directly through private inquiry. No retail cart markups. Includes tailored framing options and shipping logistics."}
                 </p>
@@ -177,7 +181,7 @@ export default function ArtworkDetailModal({ isOpen, onClose, artwork, onInquire
                   <span>View in Room (Full-Screen Studio)</span>
                 </Link>
 
-                <button
+                {!artwork.sold && <button
                   onClick={() => {
                     onClose();
                     onInquire(artwork);
@@ -186,9 +190,9 @@ export default function ArtworkDetailModal({ isOpen, onClose, artwork, onInquire
                 >
                   <span>{formattedPrice ? "Ask About This Artwork" : "Inquire for Quote"}</span>
                   <FaArrowRight className="text-[10px] text-brand-accent" />
-                </button>
+                </button>}
 
-                <a
+                {!artwork.sold && <a
                   href={`https://wa.me/919818817291?text=${encodeURIComponent(
                     `Hello Nancy, I am inquiring about the painting: ${artwork.title}`
                   )}`}
@@ -198,7 +202,7 @@ export default function ArtworkDetailModal({ isOpen, onClose, artwork, onInquire
                 >
                   <FaWhatsapp className="text-base" />
                   <span>WhatsApp Studio Directly</span>
-                </a>
+                </a>}
               </div>
             </div>
 

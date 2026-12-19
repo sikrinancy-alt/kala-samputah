@@ -127,6 +127,7 @@ function CollectContent() {
           medium: a.medium || "Mixed Media on Canvas",
           size: a.dimensions || a.size || "",
           price: a.price,
+          sold: a.sold,
           year: a.year || new Date().getFullYear(),
           color: a.color || "Neutral",
           category: a.category?.name || a.category || "Paintings",
@@ -423,6 +424,7 @@ function CollectContent() {
                         sizes="(max-width: 768px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
+                      {work.sold && <span className="absolute left-3 top-3 z-10 rounded-sm bg-[#1C1C1C]/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-white">Sold</span>}
 
                     {/* Heart — restrained, editorial */}
                     <button
@@ -471,7 +473,7 @@ function CollectContent() {
                         Inspect with Lens
                       </span>
 
-                      <button
+                      {!work.sold && <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
@@ -480,7 +482,7 @@ function CollectContent() {
                         className="px-3.5 py-1.5 rounded-full bg-brand-accent hover:bg-white text-brand-dark text-[0.65rem] tracking-widest uppercase font-sans font-semibold shadow transition-colors"
                       >
                         {formattedPrice ? "Ask About This Artwork" : "Inquire for Quote"}
-                      </button>
+                      </button>}
                     </div>
                   </div>
 
@@ -499,14 +501,16 @@ function CollectContent() {
                           {work.size}
                         </p>
                       )}
-                      {formattedPrice && (
+                      {work.sold ? (
+                        <p className="text-xs text-[#8B7355] font-sans font-semibold mt-1 uppercase tracking-wider">This artwork has been sold</p>
+                      ) : formattedPrice && (
                         <p className="text-sm text-brand-dark font-sans font-semibold mt-1">
                           {formattedPrice}
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-2.5">
+                    {!work.sold && <div className="mt-2.5">
                       <button
                         type="button"
                         onClick={(e) => {
@@ -517,7 +521,7 @@ function CollectContent() {
                       >
                         {formattedPrice ? "Ask About This Artwork →" : "Inquire for Quote →"}
                       </button>
-                    </div>
+                    </div>}
                   </div>
                 </div>
               );
