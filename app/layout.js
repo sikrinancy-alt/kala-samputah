@@ -15,7 +15,7 @@ const jost = Jost({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://kalasamputah.com"),
+  metadataBase: new URL("https://www.kalasamputah.com"),
   title: {
     default: "Kala Samputah | Original Art, Commissions & Classes in New Delhi",
     template: "%s | Kala Samputah",
@@ -25,7 +25,7 @@ export const metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: "https://kalasamputah.com",
+    url: "https://www.kalasamputah.com",
     siteName: "Kala Samputah",
     title: "Kala Samputah | The Art Experience",
     description: "Original art, commission work, kids' art classes, wall art and portraits by Nancy Sikri in New Delhi.",

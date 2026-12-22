@@ -1,7 +1,7 @@
 import { connectDB } from "../lib/mongodb";
 import Artwork from "../models/Artwork";
 
-const BASE_URL = "https://kalasamputah.com";
+const BASE_URL = "https://www.kalasamputah.com";
 
 // Static routes with their priorities and change frequency
 const STATIC_ROUTES = [

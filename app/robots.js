@@ -18,6 +18,6 @@ export default function robots() {
       { userAgent: "Claude-SearchBot", allow: "/" },
       { userAgent: "PerplexityBot", allow: "/" },
     ],
-    sitemap: "https://kalasamputah.com/sitemap.xml",
+    sitemap: "https://www.kalasamputah.com/sitemap.xml",
   };
 }

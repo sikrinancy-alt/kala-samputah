@@ -1,7 +1,7 @@
 import { connectDB } from "../../../lib/mongodb";
 import Artwork from "../../../models/Artwork";
 
-const BASE_URL = "https://kalasamputah.com";
+const BASE_URL = "https://www.kalasamputah.com";
 
 async function getArtwork(id) {
   try {
