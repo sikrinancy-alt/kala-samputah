@@ -8,7 +8,7 @@ export const allWorks = [];
 export const navLinks = ["Collect", "Artists", "The Edits", "Journal", "Info"];
 
 // Category labels for filters
-export const categoryLabels = ["All", "Paintings", "Prints", "Photography"];
+export const categoryLabels = ["All", "Paintings", "Prints", "Wall Mural"];
 
 // Default hero slides for instant SSR & fast LCP (customizable in admin content)
 export const heroSlides = [
@@ -26,7 +26,7 @@ export const heroSlides = [
 export const categories = [
   { label: "Paintings",   src: "/categories/paintings.jpg"   },
   { label: "Prints",      src: "/categories/prints.jpg"      },
-  { label: "Photography", src: "/categories/photography.jpg" },
+  { label: "Wall Mural", src: "/categories/photography.jpg" },
 ];
 
 // ── Blog posts ───────────────────────────────────────────────────────────────

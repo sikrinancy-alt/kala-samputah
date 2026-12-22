@@ -12,23 +12,11 @@ export default function robots() {
           "/profile",
         ],
       },
-      // Block AI training crawlers
-      {
-        userAgent: "GPTBot",
-        disallow: "/",
-      },
-      {
-        userAgent: "ChatGPT-User",
-        disallow: "/",
-      },
-      {
-        userAgent: "CCBot",
-        disallow: "/",
-      },
-      {
-        userAgent: "anthropic-ai",
-        disallow: "/",
-      },
+      // Allow AI search and retrieval crawlers to discover public pages.
+      { userAgent: "OAI-SearchBot", allow: "/" },
+      { userAgent: "ChatGPT-User", allow: "/" },
+      { userAgent: "Claude-SearchBot", allow: "/" },
+      { userAgent: "PerplexityBot", allow: "/" },
     ],
     sitemap: "https://kalasamputah.com/sitemap.xml",
   };

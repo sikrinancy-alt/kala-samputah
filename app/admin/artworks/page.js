@@ -12,7 +12,7 @@ const EMPTY = {
   images: [],
 };
 
-const CATEGORIES = ["Paintings", "Prints", "Photography"];
+const CATEGORIES = ["Paintings", "Prints", "Wall Mural"];
 const COLORS     = ["Crimson","Rose","Amber","Yellow","Teal","Blue","Lavender","Emerald"];
 const ANGLE_LABELS = ["Front View", "Texture Detail", "Profile & Frame", "In-Situ Room View"];
 const MAX_ANGLES   = 4;

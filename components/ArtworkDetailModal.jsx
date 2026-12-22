@@ -117,9 +117,7 @@ export default function ArtworkDetailModal({ isOpen, onClose, artwork, onInquire
 
               {/* Curatorial Statement */}
               <div className="text-sm text-[#4E443B] font-sans font-light leading-relaxed space-y-2">
-                <p>
-                  Created using intuitive, physical layering of raw acrylic pigments, charcoal, and varnish on custom hand-stretched canvas. Every mark is placed without preliminary sketching, allowing visceral emotional rhythms to surface.
-                </p>
+                {artwork.desc && <p>{artwork.desc}</p>}
                 <p className="text-xs text-brand-muted italic font-display">
                   "The work is completed only when it no longer asks anything of the studio, ready to converse with its new space."
                 </p>

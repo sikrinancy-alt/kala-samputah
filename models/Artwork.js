@@ -5,7 +5,7 @@ const ArtworkSchema = new mongoose.Schema(
     title:    { type: String, required: true, trim: true },
     artist:   { type: String, default: "Nancy Sikri" },
     medium:   { type: String, required: true },
-    category: { type: String, enum: ["Paintings", "Prints", "Photography"], required: true },
+    category: { type: String, enum: ["Paintings", "Prints", "Photography", "Wall Mural"], required: true },
     year:     { type: Number, required: true },
     size:     { type: String },
     price:    { type: Number, min: 1, default: null },

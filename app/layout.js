@@ -15,8 +15,23 @@ const jost = Jost({
 });
 
 export const metadata = {
-  title: "Kala Samputah | Nancy Sikri",
-  description: "Self-taught abstract artist based in New Delhi",
+  metadataBase: new URL("https://kalasamputah.com"),
+  title: {
+    default: "Kala Samputah | Original Art, Commissions & Classes in New Delhi",
+    template: "%s | Kala Samputah",
+  },
+  description: "Explore original paintings, commissioned portraits, wall art and kids' art classes by artist Nancy Sikri at Kala Samputah, New Delhi. Enquire via WhatsApp.",
+  applicationName: "Kala Samputah",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "https://kalasamputah.com",
+    siteName: "Kala Samputah",
+    title: "Kala Samputah | The Art Experience",
+    description: "Original art, commission work, kids' art classes, wall art and portraits by Nancy Sikri in New Delhi.",
+    locale: "en_IN",
+  },
+  twitter: { card: "summary_large_image", title: "Kala Samputah | The Art Experience", description: "Original art and commissioned work by Nancy Sikri, New Delhi." },
 };
 
 export default function RootLayout({ children }) {

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { getCachedArtworks } from "../lib/artworksCache";
 import { primarySrc } from "../lib/artworkViews";
 
-const CATEGORY_LABELS = ["Paintings", "Prints", "Photography"];
+const CATEGORY_LABELS = ["Paintings", "Prints", "Wall Mural"];
 
 export default function Collections() {
   const [covers,  setCovers]  = useState({});

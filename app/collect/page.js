@@ -13,7 +13,7 @@ import { getCachedArtworks, hasArtworksFetchError } from "../../lib/artworksCach
 import { angleViews, primarySrc } from "../../lib/artworkViews";
 import { formatArtworkPrice } from "../../lib/formatArtworkPrice";
 
-const categories = ["All", "Paintings", "Prints", "Photography"];
+const categories = ["All", "Paintings", "Prints", "Wall Mural"];
 const paletteColors = [
   {
     name: "All",

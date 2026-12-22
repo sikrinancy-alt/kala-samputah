@@ -13,10 +13,6 @@ const STATIC_ROUTES = [
   { path: "/artists", priority: 0.6, changefreq: "monthly" },
   { path: "/journal", priority: 0.6, changefreq: "weekly"  },
   { path: "/edits",   priority: 0.6, changefreq: "weekly"  },
-  { path: "/privacy-policy",   priority: 0.3, changefreq: "yearly" },
-  { path: "/shipping-policy",  priority: 0.3, changefreq: "yearly" },
-  { path: "/returns-policy",   priority: 0.3, changefreq: "yearly" },
-  { path: "/terms-of-service", priority: 0.3, changefreq: "yearly" },
 ];
 
 export default async function sitemap() {
