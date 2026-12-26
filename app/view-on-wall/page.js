@@ -302,7 +302,7 @@ function RoomVisualizerContent() {
   const rawWhatsApp =
     content?.contact?.whatsappNumber ||
     content?.announcement?.whatsappNumber ||
-    "919818817291";
+    "919873557170";
   const whatsappNumber = rawWhatsApp.replace(/[^0-9]/g, "");
 
   // Stage reference for snapshot

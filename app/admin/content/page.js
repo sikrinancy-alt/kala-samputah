@@ -32,7 +32,7 @@ export default function AdminContentPage() {
   });
   const [announcement, setAnnouncement] = useState({
     text: "",
-    whatsappNumber: "919818817291",
+    whatsappNumber: "919873557170",
     studioEmail: "contact@kalasamputah.com",
     isVisible: true,
   });
@@ -573,7 +573,7 @@ export default function AdminContentPage() {
                       type="text"
                       value={announcement.whatsappNumber}
                       onChange={(e) => setAnnouncement({ ...announcement, whatsappNumber: e.target.value })}
-                      placeholder="e.g. 919818817291"
+                      placeholder="e.g. 919873557170"
                       style={{ width: "100%", background: "#1E1E1E", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "6px", padding: "0.7rem", color: "#F5F0E8" }}
                     />
                   </div>

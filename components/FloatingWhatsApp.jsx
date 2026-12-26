@@ -12,7 +12,7 @@ export default function FloatingWhatsApp() {
   const whatsappNumber = (
     content?.announcement?.whatsappNumber ||
     content?.contact?.whatsappNumber ||
-    "919818817291"
+    "919873557170"
   ).replace(/[^0-9]/g, "");
 
   // Do not show on admin panel, studio visualizer, or login/signup pages

@@ -22,7 +22,7 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
   const { content } = useSiteContent();
-  const whatsappNumber = (content?.contact?.whatsappNumber || content?.announcement?.whatsappNumber || "919818817291").replace(/[^0-9]/g, "");
+  const whatsappNumber = (content?.contact?.whatsappNumber || content?.announcement?.whatsappNumber || "919873557170").replace(/[^0-9]/g, "");
 
   useEffect(() => {
     const load = async () => {

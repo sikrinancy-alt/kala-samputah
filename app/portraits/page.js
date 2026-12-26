@@ -174,7 +174,7 @@ export default function PortraitsPage() {
                 <FaArrowRight className="text-[10px]" />
               </button>
               <a
-                href="https://wa.me/919818817291?text=Hello%20Nancy%2C%20I%20am%20interested%20in%20commissioning%20a%20portrait."
+                href="https://wa.me/919873557170?text=Hello%20Nancy%2C%20I%20am%20interested%20in%20commissioning%20a%20portrait."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline inline-flex items-center justify-center gap-2 px-8 py-4"
@@ -358,7 +358,7 @@ export default function PortraitsPage() {
               <FaArrowRight className="text-[10px]" />
             </button>
             <a
-              href="https://wa.me/919818817291?text=Hello%20Nancy%2C%20I%20would%20like%20to%20commission%20a%20portrait."
+              href="https://wa.me/919873557170?text=Hello%20Nancy%2C%20I%20would%20like%20to%20commission%20a%20portrait."
               target="_blank"
               rel="noopener noreferrer"
               style={{

@@ -191,7 +191,7 @@ export default function ArtworkDetailModal({ isOpen, onClose, artwork, onInquire
                 </button>}
 
                 {!artwork.sold && <a
-                  href={`https://wa.me/919818817291?text=${encodeURIComponent(
+                  href={`https://wa.me/919873557170?text=${encodeURIComponent(
                     `Hello Nancy, I am inquiring about the painting: ${artwork.title}`
                   )}`}
                   target="_blank"

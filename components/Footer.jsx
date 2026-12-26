@@ -17,7 +17,7 @@ const footerNav = [
 export default function Footer() {
   const { content } = useSiteContent();
   const email = content?.contact?.studioEmail || content?.announcement?.studioEmail || "contact@kalasamputah.com";
-  const whatsapp = (content?.contact?.whatsappNumber || content?.announcement?.whatsappNumber || "919818817291").replace(/[^0-9]/g, "");
+  const whatsapp = (content?.contact?.whatsappNumber || content?.announcement?.whatsappNumber || "919873557170").replace(/[^0-9]/g, "");
 
   return (
     <footer id="connect" className="bg-brand-dark">

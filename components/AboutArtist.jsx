@@ -162,7 +162,7 @@ export default function AboutArtist() {
                 <FaArrowRight className="text-[10px]" />
               </Link>
               <a
-                href="https://wa.me/919818817291?text=Hello%20Nancy%20%2F%20Kala%20Samputah%2C%20I%20am%20interested%20in%20your%20artworks%20and%20would%20like%20to%20connect."
+                href="https://wa.me/919873557170?text=Hello%20Nancy%20%2F%20Kala%20Samputah%2C%20I%20am%20interested%20in%20your%20artworks%20and%20would%20like%20to%20connect."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline px-6 py-3.5 inline-flex items-center justify-center gap-2 w-full sm:w-auto hover:border-[#25D366] hover:text-[#128C7E] transition-colors"

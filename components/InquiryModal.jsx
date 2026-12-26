@@ -22,7 +22,7 @@ export default function InquiryModal({ isOpen, onClose, artwork }) {
   const { toast } = useToast();
   const { content } = useSiteContent();
   const studioEmail = content?.contact?.studioEmail || content?.announcement?.studioEmail || "contact@kalasamputah.com";
-  const whatsappNumber = (content?.contact?.whatsappNumber || content?.announcement?.whatsappNumber || "919818817291").replace(/[^0-9]/g, "");
+  const whatsappNumber = (content?.contact?.whatsappNumber || content?.announcement?.whatsappNumber || "919873557170").replace(/[^0-9]/g, "");
 
   // Auto-fill form from logged-in user profile when modal opens / user loads
   useEffect(() => {

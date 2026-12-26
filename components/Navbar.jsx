@@ -24,7 +24,7 @@ export default function Navbar() {
   const { content } = useSiteContent();
   const announcement = content?.announcement || {
     text: "New collection available —",
-    whatsappNumber: "919818817291",
+    whatsappNumber: "919873557170",
     isVisible: true,
   };
   const { user, loaded } = useUser(); // user: object | null; loaded: boolean
@@ -74,7 +74,7 @@ export default function Navbar() {
             </button>
             <span className="opacity-40 hidden sm:inline">·</span>
             <a
-              href={`https://wa.me/${announcement.whatsappNumber || "919818817291"}?text=Hello%20Nancy%20%2F%20Kala%20Samputah%2C%20I%20am%20visiting%20your%20website%20and%20would%20like%20to%20inquire%20about%20your%20art.`}
+              href={`https://wa.me/${announcement.whatsappNumber || "919873557170"}?text=Hello%20Nancy%20%2F%20Kala%20Samputah%2C%20I%20am%20visiting%20your%20website%20and%20would%20like%20to%20inquire%20about%20your%20art.`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 underline hover:text-[#25D366] transition-colors"

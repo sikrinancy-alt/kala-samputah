@@ -27,7 +27,7 @@ const DEFAULT_CONTENT = {
   },
   announcement: {
     text: "New collection available — Inquire for pricing",
-    whatsappNumber: "919818817291",
+    whatsappNumber: "919873557170",
     studioEmail: "contact@kalasamputah.com",
     isVisible: true,
   },
