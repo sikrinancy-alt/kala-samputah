@@ -34,11 +34,11 @@ export default function FloatingWhatsApp() {
   return (
     <aside 
       aria-label="WhatsApp Contact"
-      className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 select-none"
+      className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 select-none pointer-events-none"
     >
       {/* Optional Speech Bubble Tooltip */}
       {showTooltip && (
-        <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 text-brand-dark shadow-lg border border-[#E8DDD0] backdrop-blur-md animate-fadeIn">
+        <div className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/95 text-brand-dark shadow-lg border border-[#E8DDD0] backdrop-blur-md animate-fadeIn pointer-events-auto">
           <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
           <a
             href={whatsappUrl}
@@ -64,7 +64,7 @@ export default function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open WhatsApp conversation with Nancy Sikri"
-        className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 group relative"
+        className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 group relative pointer-events-auto"
         style={{ width: "3.5rem", height: "3.5rem" }}
       >
         <FaWhatsapp className="text-2.5xl sm:text-3xl text-white group-hover:rotate-6 transition-transform" />
